@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from pydantic import BaseModel
-from tools.age_tool import mcp
+from tools.web_search import mcp
 from agent.utility_agent import UtilityAgent
 
 load_dotenv()
@@ -48,9 +48,10 @@ async def agent_endpoint(q: AgentQuery):
     mcp_http = MCPServerHttp(
         params={
             "url": "http://localhost:8001/mcp/",
-            "timeout": 30.0
+            "timeout": 30
         },
-        name="utility-mcp"
+        name="utility-mcp",
+        client_session_timeout_seconds=30.0
     )
     await mcp_http.connect()
 
